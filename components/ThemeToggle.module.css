@@ -1,0 +1,81 @@
+.toggleBtn {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 2rem;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.toggleBtn:hover {
+  background: rgba(193, 114, 58, 0.2);
+  border-color: rgba(193, 114, 58, 0.45);
+  box-shadow: 0 6px 24px rgba(193, 114, 58, 0.2);
+  transform: translateY(-2px);
+}
+
+.iconWrap {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  position: absolute;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.hidden {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.5);
+  pointer-events: none;
+}
+
+.label {
+  line-height: 1;
+}
+
+/* Light mode — invert the glass tint */
+[data-theme="light"] .toggleBtn {
+  border-color: rgba(33, 33, 33, 0.15);
+  background: rgba(33, 33, 33, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .toggleBtn:hover {
+  background: rgba(160, 82, 45, 0.12);
+  border-color: rgba(160, 82, 45, 0.35);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .toggleBtn {
+    bottom: 5rem;
+    left: 1rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.72rem;
+  }
+}

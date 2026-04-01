@@ -1,0 +1,95 @@
+.main {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.loadingScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+.overlayText {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  width: 100%;
+}
+
+.titleMask {
+  overflow: hidden;
+  display: inline-block;
+  margin-bottom: -8px;
+}
+
+.titleLine, .titleLine2 {
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  margin: 0;
+  display: inline;
+  color: var(--foreground);
+  opacity: 0; /* hidden by default, GSAP animates in */
+}
+
+.titleLine2 {
+  color: var(--accent);
+  margin-left: 0.4rem;
+}
+
+.subtitle {
+  margin-top: 0.6rem;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(240, 237, 232, 0.55);
+  pointer-events: none;
+  letter-spacing: 0.3px;
+  opacity: 0; /* hidden by default, GSAP animates in */
+}
+
+/* ── Mobile Breakpoint ── */
+@media (max-width: 768px) {
+  .overlayText {
+    top: 1rem;
+    padding: 0 1rem;
+  }
+
+  .titleLine, .titleLine2 {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+}
+
+/* ── Very Small Screens (iPhone SE etc.) ── */
+@media (max-width: 400px) {
+  .titleLine, .titleLine2 {
+    font-size: 1.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.7rem;
+  }
+}
